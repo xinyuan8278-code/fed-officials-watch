@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="build-version" content="v=20260906-0720">
+<title>美联储官员言论监测 | Fed Officials Watch</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #9b0c23;
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --text: #1f2329;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --tag-inflation: #b45309;
+    --tag-inflation-bg: #fef3c7;
+    --tag-money: #1d4ed8;
+    --tag-money-bg: #dbeafe;
+    --tag-fiscal: #047857;
+    --tag-fiscal-bg: #d1fae5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: #fff;
+    border-radius: 14px;
+    padding: 34px 30px;
+    margin-bottom: 26px;
+  }
+  header.hero h1 { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+  header.hero p.sub { margin-top: 8px; font-size: 14px; opacity: .92; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .meta-chip {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 12.5px;
+  }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 12px; margin-bottom: 28px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .stat-card .num { font-size: 24px; font-weight: 700; color: var(--red); }
+  .stat-card .label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  section.source { margin-bottom: 30px; }
+  .source-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .source-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .source-head h2 { font-size: 18px; font-weight: 700; }
+  .source-head .site { font-size: 12.5px; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .card-date { font-size: 12.5px; color: var(--red); font-weight: 700; white-space: nowrap; }
+  .card-title { font-size: 15.5px; font-weight: 700; }
+  .card-title a { color: var(--text); text-decoration: none; border-bottom: 1px dashed #c9ced6; }
+  .card-title a:hover { color: var(--red); }
+  .card-speaker { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .card-speaker strong { color: var(--text); }
+  .card-summary { font-size: 14px; margin-top: 10px; color: #2b2f36; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 11.5px; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+  .tag.inflation { color: var(--tag-inflation); background: var(--tag-inflation-bg); }
+  .tag.money { color: var(--tag-money); background: var(--tag-money-bg); }
+  .tag.fiscal { color: var(--tag-fiscal); background: var(--tag-fiscal-bg); }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+    color: #713f12;
+  }
+  .card.dim { border-left-color: #c9ced6; opacity: .95; background: #fbfbfc; }
+  .card.none { border-left-color: #9ca3af; background: #fafafa; }
+  .card.none .empty-text { font-size: 13.5px; color: var(--muted); }
+  footer { margin-top: 40px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  footer a { color: var(--red); text-decoration: none; }
+  h3.sub-title { font-size: 15px; font-weight: 700; margin: 22px 0 10px; color: var(--text); }
+  .badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: #52606d;
+    background: #e9edf1; border: 1px solid #d4dae0; border-radius: 999px;
+    padding: 2px 10px; margin-left: 8px; vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <h1>美联储官员言论监测</h1>
+    <p class="sub">Fed Chair &amp; Governors Watch —— 通胀 · 财政政策 · 货币政策</p>
+    <div class="meta-row">
+      <span class="meta-chip">监测窗口：2026-09-05 至 2026-09-06（过去2天）</span>
+      <span class="meta-chip">生成时间：2026-09-06 07:20 (GMT+8)</span>
+      <span class="meta-chip">来源：美联储官网 / 路透 / 金融时报 / CNBC</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card"><div class="num">0</div><div class="label">主级新增：美联储主席/理事/地区联储主席本人言论</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">降级补位级：外部官员就美联储政策表态</div></div>
+    <div class="stat-card"><div class="num">4/4</div><div class="label">来源板块覆盖（四源结构完整）</div></div>
+  </div>
+
+  <div class="note">
+    <strong>执行说明：</strong>本窗口为周六至周日（美国劳动节长周末前夕），美联储官网 Newsroom / Speeches / Calendar 无新增官员公开活动，路透（Reuters）、金融时报（Financial Times）、CNBC 三个来源窗口内亦未发现美联储主席（Kevin Warsh，凯文·沃什）、理事或地区联储主席本人言论——<strong>主级为空</strong>，按既定规则启用降级补位级：展示外部官员就美联储相关政策（利率、独立性）的公开表态。窗口外（9/4 及更早）内容一律不展示。
+  </div>
+
+  <section class="source">
+    <div class="source-head"><span class="dot"></span><h2>美联储官网</h2><span class="site">federalreserve.gov</span></div>
+    <div class="card none">
+      <div class="empty-text">今日窗口内（2026-09-05 至 09-06）未发现相关报道——Newsroom / Speeches / Calendar 无官员新增言论或日程。</div>
+    </div>
+  </section>
+
+  <section class="source">
+    <div class="source-head"><span class="dot"></span><h2>路透</h2><span class="site">reuters.com（含 Yahoo Finance / Economic Times 等 "By Reuters" 转载）</span></div>
+    <div class="card none">
+      <div class="empty-text">今日窗口内未发现相关报道——路透及其转载渠道窗口内无美联储官员本人新增言论。</div>
+    </div>
+  </section>
+
+  <section class="source">
+    <div class="source-head"><span class="dot"></span><h2>金融时报</h2><span class="site">ft.com（FT 直接抓取受限，经站内检索核验）</span></div>
+    <div class="card none">
+      <div class="empty-text">今日窗口内未发现相关报道——FT 站内检索与搜索引擎降级路径均无窗口内美联储官员言论文章。</div>
+    </div>
+  </section>
+
+  <section class="source">
+    <div class="source-head"><span class="dot"></span><h2>CNBC</h2><span class="site">cnbc.com/world · cnbc.com/federal-reserve</span></div>
+
+    <h3 class="sub-title">外部官员立场（美联储无新增时补充）<span class="badge">降级补位级</span></h3>
+
+    <div class="card dim">
+      <div class="card-head">
+        <span class="card-date">2026-09-05</span>
+        <span class="card-title"><a href="https://www.cnbc.com/2026/09/05/trump-warsh-fed-september-rate-hike.html" target="_blank">《美联储加息在即，特朗普对沃什加大施压》（Trump turns up the heat on Warsh as Fed rate hike looms）</a></span>
+      </div>
+      <div class="card-speaker">发言人：<strong>Donald Trump（唐纳德·特朗普）</strong>，美国总统；<strong>JD Vance（万斯）</strong>，美国副总统；<strong>Scott Bessent（贝森特）</strong>，美国财政部长；<strong>Peter Navarro（纳瓦罗）</strong>，白宫高级贸易顾问 · 报道来源：CNBC（记者 Steve Liesman），2026-09-05</div>
+      <div class="card-summary">
+        CNBC 报道：距 9 月 15–16 日 FOMC 会议约十天，美国政府高层罕见地全面公开施压阻止加息。特朗普发文称美国经济强劲、应享有全球最低利率，并威胁若美联储不降息将停止与对美贸易顺差国家做生意；副总统万斯称"美联储理应降息"；财长贝森特称美联储通常不会在供给冲击未现二三阶通胀效应时加息；纳瓦罗称加息将"打击美国最需要繁荣的行业"。市场对 9 月加息 25 个基点的概率定价约 60%。
+      </div>
+      <div class="tag-row">
+        <span class="tag money">货币政策</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    数据生成于 2026-09-06 07:20 · 版本 <code>v=20260906-0720</code> · 自动抓取 + 人工校对 · 站点：<a href="https://github.com/" target="_blank">GitHub</a> + <a href="https://www.netlify.com/" target="_blank">Netlify</a> 部署
+  </footer>
+
+</div>
+</body>
+</html>
